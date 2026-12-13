@@ -1,7 +1,229 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="refresh" content="0; url=https://youtube.com" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Eye Forge — Official Links &amp; Support</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --card-hover: #1b202c;
+      --border: #252c3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --glow: rgba(59, 130, 246, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172033 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .hub {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(20, 24, 33, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .eye-emblem {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #05070a 24%, #2563eb 27%, #60a5fa 48%, #1e3a8a 66%, #e2e8f0 70%);
+      box-shadow: 0 0 28px var(--glow), inset 0 0 10px rgba(0,0,0,0.8);
+      position: relative;
+    }
+    .eye-emblem::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 26px; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: var(--muted); margin-bottom: 26px; line-height: 1.5; }
+    .links { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .link-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .link-btn span.tag {
+      font-size: 11px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .support-box {
+      background: #0f131a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+    }
+    .support-box h2 { font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    .support-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+    .email-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: #93c5fd;
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #2563eb; }
+
+    /* Animated Redirect Loader Overlay */
+    #loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+    #loader-overlay.active { display: flex; }
+    .iris-spinner {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: #3b82f6;
+      border-right-color: #60a5fa;
+      animation: spin 0.85s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px var(--glow);
+    }
+    .iris-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #05070a 32%, #2563eb 36%, #93c5fd 70%);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { transform: scale(0.92); } 50% { transform: scale(1.06); } }
+    #loader-text { font-size: 15px; font-weight: 600; color: #e2e8f0; }
+    #loader-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  </style>
 </head>
-<body>3D Eye Forge Links</body>
+<body>
+  <div class="hub">
+    <div class="eye-emblem"></div>
+    <div class="brand">3D Poly Forge</div>
+    <h1>3D Eye Forge Hub</h1>
+    <p class="subtitle">Official tutorials, store releases, customer reviews, and direct technical support.</p>
+
+    <div class="links">
+      <a class="link-btn" href="tutorial.html" onclick="goRedirect(event, 'tutorial.html', 'Video Tutorial')">
+        <span>▶ Watch Video Tutorial</span>
+        <span class="tag">YouTube</span>
+      </a>
+      <a class="link-btn" href="review.html" onclick="goRedirect(event, 'review.html', 'Review Page')">
+        <span>★ Leave a Product Review</span>
+        <span class="tag">Feedback</span>
+      </a>
+      <a class="link-btn" href="store.html" onclick="goRedirect(event, 'store.html', '3D Poly Forge Store')">
+        <span>◆ 3D Poly Forge Store &amp; Custom Work</span>
+        <span class="tag">Store</span>
+      </a>
+    </div>
+
+    <div class="support-box">
+      <h2>Bug Reports &amp; Technical Support</h2>
+      <p>Include a screenshot, Blender version, and brief description when reaching out so our team can assist promptly.</p>
+      <div class="email-row">
+        <span id="support-email">3dpolyforge@gmail.com</span>
+        <button class="copy-btn" onclick="copyEmail()">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader-overlay">
+    <div class="iris-spinner"><div class="iris-core"></div></div>
+    <div id="loader-text">Connecting...</div>
+    <div id="loader-sub">Preparing destination</div>
+  </div>
+
+  <script>
+    function goRedirect(e, targetFile, label) {
+      e.preventDefault();
+      const overlay = document.getElementById("loader-overlay");
+      document.getElementById("loader-text").textContent = "Opening " + label + "...";
+      overlay.classList.add("active");
+      setTimeout(() => {
+        window.location.href = targetFile;
+      }, 650);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById("support-email").textContent;
+      navigator.clipboard.writeText(email);
+      const btn = document.querySelector(".copy-btn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+    }
+  </script>
+</body>
 </html>
