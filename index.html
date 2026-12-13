@@ -127,6 +127,26 @@
       cursor: pointer;
     }
     .copy-btn:hover { background: #2563eb; }
+    
+    /* Coming Soon Overlay Badge over Disabled Buttons */
+    .btn-wrap { position: relative; border-radius: 12px; overflow: hidden; }
+    .btn-wrap .link-btn { pointer-events: none; opacity: 0.45; }
+    .coming-soon-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      cursor: not-allowed;
+      user-select: none;
+    }
 
     /* Animated Redirect Loader Overlay */
     #loader-overlay {
@@ -173,22 +193,33 @@
     <div class="eye-emblem"></div>
     <div class="brand">3D Poly Forge</div>
     <h1>3D Eye Forge Hub</h1>
-    <p class="subtitle">Official tutorials, store releases, customer reviews, and direct technical support.</p>
+        <p class="subtitle">Official 3D Eye Forge video tutorials, product reviews, updates, and direct technical support.</p>
+        <div class="links">
+      <div class="btn-wrap">
+        <a class="link-btn" href="tutorial.html">
+          <span>▶ Watch Video Tutorial</span>
+          <span class="tag">YouTube</span>
+        </a>
+        <span class="coming-soon-overlay">Coming Soon</span>
+      </div>
 
-    <div class="links">
-      <a class="link-btn" href="tutorial.html" onclick="goRedirect(event, 'tutorial.html', 'Video Tutorial')">
-        <span>▶ Watch Video Tutorial</span>
-        <span class="tag">YouTube</span>
-      </a>
-      <a class="link-btn" href="review.html" onclick="goRedirect(event, 'review.html', 'Review Page')">
-        <span>★ Leave a Product Review</span>
-        <span class="tag">Feedback</span>
-      </a>
-      <a class="link-btn" href="store.html" onclick="goRedirect(event, 'store.html', '3D Poly Forge Store')">
-        <span>◆ 3D Poly Forge Store &amp; Custom Work</span>
-        <span class="tag">Store</span>
-      </a>
+      <div class="btn-wrap">
+        <a class="link-btn" href="review.html">
+          <span>★ Leave a Product Review</span>
+          <span class="tag">Feedback</span>
+        </a>
+        <span class="coming-soon-overlay">Coming Soon</span>
+      </div>
+
+      <div class="btn-wrap">
+        <a class="link-btn" href="store.html">
+          <span>◆ 3D Poly Forge Store &amp; Custom Work</span>
+          <span class="tag">Store</span>
+        </a>
+        <span class="coming-soon-overlay">Coming Soon</span>
+      </div>
     </div>
+
 
     <div class="support-box">
       <h2>Bug Reports &amp; Technical Support</h2>
