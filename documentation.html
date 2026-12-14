@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Eye Forge — User Documentation</title>
+    <style>
+      :root {
+        --bg: #121418;
+        --card: #1b1f26;
+        --border: #2c323d;
+        --text: #e6e9ef;
+        --muted: #9aa3b2;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.14);
+        --warn: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .container {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+        margin-bottom: 32px;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 12px 0 8px;
+        font-size: 32px;
+      }
+      h2 {
+        margin-top: 36px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        font-size: 22px;
+        color: #ffffff;
+      }
+      h3 {
+        margin-top: 22px;
+        font-size: 17px;
+        color: #dbeafe;
+      }
+      p,
+      li {
+        color: var(--text);
+        font-size: 15px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px 20px;
+        margin: 16px 0;
+      }
+      .callout {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 14px 18px;
+        border-radius: 0 8px 8px 0;
+        margin: 16px 0;
+      }
+      .callout.warn {
+        border-left-color: var(--warn);
+        background: rgba(245, 158, 11, 0.12);
+      }
+      code {
+        background: #252a34;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 13.5px;
+        color: #93c5fd;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 14.5px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: #1f242d;
+        color: #ffffff;
+      }
+      nav.toc {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin-bottom: 28px;
+      }
+      nav.toc ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+        columns: 2;
+      }
+      nav.toc a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+
+      .hover-hub-button {
+        display: inline-block;
+        color: #93c5fd;
+        font-weight: 600;
+        background-color: #0369a1;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 18px;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+      }
+      .hover-hub-button:hover {
+        transform: scale(1.05);
+        background-color: #0284c7;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+          color: #111111;
+        }
+        .card,
+        nav.toc {
+          background: #f8fafc;
+          border-color: #cbd5e1;
+        }
+        h2,
+        h3,
+        th {
+          color: #0f172a;
+        }
+        p,
+        li,
+        td {
+          color: #1e293b;
+        }
+        code {
+          background: #e2e8f0;
+          color: #0369a1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <p><a href="index.html" class="hover-hub-button" style="font-size:13px; margin-bottom:14px;">← Back to 3D Eye Forge Hub</a></p>
+
+        <span class="badge">3D Poly Forge • Official Manual</span>
+        <h1>3D Eye Forge — Complete User Guide</h1>
+        <p class="muted">
+          Procedural &amp; PBR Eye Generator, Customizer, Baker, and
+          Multi-Format Exporter for Blender 4.2.0+
+        </p>
+      </header>
+
+      <nav class="toc">
+        <strong>Table of Contents</strong>
+        <ul>
+          <li><a href="#install">1. Installation &amp; Setup</a></li>
+          <li><a href="#spawning">2. Adding &amp; Managing Eye Rigs</a></li>
+          <li>
+            <a href="#presets">3. Presets, User Presets &amp; Randomizer</a>
+          </li>
+          <li>
+            <a href="#controller">4. Controller, Mirroring &amp; Look-At</a>
+          </li>
+          <li>
+            <a href="#iris">5. Iris Settings &amp; Custom Iris Library</a>
+          </li>
+          <li><a href="#sclera">6. Sclera &amp; Cornea Settings</a></li>
+          <li>
+            <a href="#baking">7. Finalize Mesh &amp; PBR Texture Baking</a>
+          </li>
+          <li><a href="#export">8. Multi-Format Export</a></li>
+          <li><a href="#support">9. Bug Reports &amp; Support</a></li>
+        </ul>
+      </nav>
+
+      <section id="install">
+        <h2>1. Installation &amp; Setup</h2>
+        <div class="card">
+          <ol>
+            <li>Open <strong>Blender 4.2.0 or newer</strong></li>
+            <li>
+              Go to
+              <strong>Edit &gt; Preferences &gt; Get Extensions</strong> (or
+              <strong>Add-ons</strong>).
+            </li>
+            <li>
+              Click the top-right dropdown arrow and choose
+              <strong>Install from Disk...</strong>
+            </li>
+            <li>
+              Select the <code>3D_Eye_Forge.zip</code> file and enable
+              <strong>3D Eye Forge</strong>.
+            </li>
+            <li>
+              In the 3D Viewport, press <code>N</code> to open the right sidebar
+              and click the <strong>3D Eye Forge</strong> tab.
+            </li>
+          </ol>
+        </div>
+        <div class="callout">
+          <strong>Viewport Tip:</strong> Spawning an eye automatically enables
+          <strong>EEVEE Raytracing</strong> so cornea refraction and
+          transparency appear live inside <em>Material Preview</em> mode without
+          needing Cycles Rendered view.
+        </div>
+      </section>
+
+      <section id="spawning">
+        <h2>2. Adding &amp; Managing Eye Rigs</h2>
+        <p>
+          Each eye consists of a parent controller empty (<code>Eye_CTRL</code>)
+          and two child meshes (<code>eye_sclera-cornea</code> and
+          <code>eye Iris</code>).
+        </p>
+        <ul>
+          <li>
+            <strong>Add Eye to Scene:</strong> Click
+            <strong>Add Eye to Scene</strong> in the N-panel (or press
+            <code>Shift + A &gt; Mesh &gt; 3D Eye Forge Eye</code>) to spawn a
+            new independent eye at the 3D Cursor.
+          </li>
+          <li>
+            <strong>Eye Rig Selector (Top Bar):</strong> Click any eye part in
+            the 3D Viewport or choose an eye from the top dropdown. Click
+            <code>X</code> to deselect the active rig from the panel.
+          </li>
+          <li>
+            <strong>Duplicate (<code>+</code> / Duplicate Icon):</strong> Clones
+            the active eye rig with independent materials and texture
+            coordinates.
+          </li>
+          <li>
+            <strong>Delete (Trash Icon):</strong> Permanently deletes the active
+            eye rig (including any mirrored pair, Look-At target, and unused
+            materials).
+          </li>
+        </ul>
+      </section>
+
+      <section id="presets">
+        <h2>3. Presets, User Presets &amp; Randomizer</h2>
+        <ul>
+          <li>
+            <strong>Presets:</strong> Choose from curated built-in human,
+            clinical, animal, and sci-fi eye presets—or select
+            <strong>Default (Factory)</strong> to restore clean factory
+            settings.
+          </li>
+          <li>
+            <strong>User Presets &amp; Reset:</strong> Save your own custom
+            looks (including custom iris images and UV mapping) persistently
+            across all Blender projects using <code>+</code>, overwrite changes
+            with the checkmark icon, or remove presets with the trash icon.
+          </li>
+          <li>
+            <strong>Randomize Eye:</strong> Generate instant variations. Enable
+            <strong>Keep Shape</strong> to preserve your pupil shape, and toggle
+            <strong>Natural Only</strong> off to unlock glowing creature/sci-fi
+            palettes.
+          </li>
+        </ul>
+      </section>
+
+      <section id="controller">
+        <h2>4. Controller, Mirroring &amp; Look-At Target</h2>
+        <ul>
+          <li>
+            <strong>Eye Scale &amp; Real-World Size:</strong> Scale
+            <code>Eye_CTRL</code> freely, or pick an exact species diameter
+            (e.g., <em>Human Adult 24 mm</em>, <em>Cat 21 mm</em>,
+            <em>Horse/Camel 50 mm</em>). Always transform
+            <code>Eye_CTRL</code> rather than the child meshes so procedural
+            shader coordinates remain locked.
+          </li>
+          <li>
+            <strong>Fast Viewport (Subdiv 0):</strong> Temporarily drops
+            subdivision levels to <code>0</code> for smooth animation playback.
+          </li>
+          <li>
+            <strong>Mirror Eye Pair:</strong> Choose an axis (<code>X</code>,
+            <code>Y</code>, <code>Z</code>) and a Mirror Type:
+            <ul>
+              <li>
+                <strong>World Origin / 3D Cursor:</strong> Mirrors across
+                <code>0.0</code> or the 3D Cursor.
+              </li>
+              <li>
+                <strong>Current Pos:</strong> Keeps your eye at its current
+                position and offsets the mirrored partner by an adjustable
+                <strong>Eye Spacing</strong> distance.
+              </li>
+              <li>
+                <strong>Target Object:</strong> Mirrors live across any picked
+                scene object (like a character head or nose bridge).
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>Look-At Target:</strong> Spawns an aim controller in front
+            of the eyes with a live <strong>Eye Convergence</strong> slider for
+            realistic cross-eye/focus distance.
+          </li>
+        </ul>
+      </section>
+
+      <section id="iris">
+        <h2>5. Iris Settings &amp; Custom Iris Library</h2>
+        <p>
+          Customize procedural pupil shapes (Humanoid, Slit, Elongated, Star,
+          Square, Triangle), 8 iris fiber patterns, colors, heterochromia, and
+          emissive glow.
+        </p>
+        <h3>Using Image-Based Irises</h3>
+        <ol>
+          <li>
+            Check <strong>Use Custom Iris</strong> inside
+            <em>Iris Settings</em>.
+          </li>
+          <li>
+            Browse the built-in <strong>Iris Texture Library</strong> thumbnails
+            or click <strong>Load Custom Iris Image...</strong> to import your
+            own <code>.png</code>, <code>.jpg</code>, <code>.webp</code>, or
+            <code>.exr</code> file.
+          </li>
+          <li>
+            When an external image is loaded, use the
+            <strong>Iris UV Mapping</strong> controls (<em>Location</em>,
+            <em>Rotation</em>, <em>Scale</em>) to align it, and use
+            <strong>Pupil Scale</strong> to dilate or constrict the pupil in
+            real time.
+          </li>
+          <li>
+            Enable <strong>Override Iris Color</strong> to tint your image
+            texture with the <em>Iris Color</em> picker.
+          </li>
+        </ol>
+      </section>
+
+      <section id="sclera">
+        <h2>6. Sclera &amp; Cornea Settings</h2>
+        <p>
+          Adjust sclera base tint, blood vessel detail and density, eye redness,
+          clinical conditions (<em>Jaundice Sclera</em>,
+          <em>Corneal Opacification</em>), limbal ring smoothness, and separate
+          roughness controls for the wet sclera and outer cornea.
+        </p>
+      </section>
+
+      <section id="baking">
+        <h2>7. Finalize Mesh &amp; PBR Texture Baking</h2>
+        <ul>
+          <li>
+            <strong>Finalize Mesh:</strong> Applies Geometry Nodes into static
+            polygons (optionally merging Sclera and Iris into one mesh). Once
+            finalized, procedural sliders hide automatically.
+          </li>
+          <li>
+            <strong>PBR Texture Baking:</strong> Choose a base
+            <strong>Name</strong>, output <strong>Folder</strong>, resolution
+            (<code>1K</code>, <code>2K</code>, <code>4K</code>), and UV bleed
+            margin.
+            <ul>
+              <li>
+                All baked maps save into a <code>textures/</code> subfolder
+                named <code>&lt;Name&gt;_&lt;channel&gt;.png</code> (e.g.,
+                <code>eye_basecolor.png</code>, <code>eye_normal.png</code>,
+                <code>eye_metallic.png</code>, <code>eye_roughness.png</code>,
+                <code>eye_AO.png</code>).
+              </li>
+              <li>
+                The <code>AO</code> channel generates a clean white ambient
+                occlusion map ready for game engines without darkening the
+                cornea.
+              </li>
+              <li>
+                When all four core PBR maps (<strong>Base Color</strong>,
+                <strong>Metallic</strong>, <strong>Roughness</strong>, and
+                <strong>Normal</strong>) are checked,
+                <strong>Create &amp; Assign Baked Material</strong> becomes
+                available to build a Principled BSDF shader automatically.
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <div class="callout warn">
+          <strong>Note:</strong> Blender's interface may pause briefly while
+          Cycles bakes textures. Please wait until baking completes.
+        </div>
+      </section>
+
+      <section id="export">
+        <h2>8. Multi-Format Export</h2>
+        <p>
+          Once an eye is baked with a PBR material, the
+          <strong>Baked PBR Eye — Export</strong> section appears:
+        </p>
+        <ul>
+          <li>
+            Select one or multiple formats simultaneously: <strong>FBX</strong>,
+            <strong>OBJ</strong>, <strong>GLB</strong>, <strong>GLTF</strong>,
+            and <strong>USDC</strong>.
+          </li>
+          <li>
+            Files are named
+            <code>&lt;Name&gt;_&lt;format&gt;.&lt;ext&gt;</code> (e.g.,
+            <code>eye_fbx.fbx</code>, <code>eye_glb.glb</code>).
+          </li>
+          <li>
+            If you applied a <strong>Real-World Size</strong> preset after
+            baking, click <strong>Apply Size</strong> under
+            <em>Controller</em> before exporting so external game engines
+            receive the exact scaled dimensions.
+          </li>
+          <li>
+            <em>Format Note:</em> Due to limitations in formats like OBJ or FBX,
+            secondary maps such as <strong>Transmission</strong> or
+            <strong>AO</strong> may need manual slot connection when imported
+            into external software.
+          </li>
+        </ul>
+      </section>
+
+      <section id="support">
+        <h2>9. Bug Reports, Tutorials &amp; Support</h2>
+        <div class="card">
+          <p>
+            For video tutorials, product reviews, updates, and our support email
+            address, visit the official
+            <strong>3D Eye Forge Hub</strong>:
+          </p>
+          <p>
+            <a
+              href="https://mehdidev-pro.github.io/3deyeforge-links"
+              class="hover-hub-button"
+              target="_blank"
+              >Visit 3D Eye Forge Hub</a
+            >
+          </p>
+          <p>
+            If you encounter any unexpected behavior, error message, or edge
+            case, please send an email to:
+          </p>
+
+          <p>
+            <strong
+              >To help our team resolve your issue as quickly as possible,
+              please include:</strong
+            >
+          </p>
+          <ul>
+            <li>
+              A <strong>screenshot</strong> of the 3D Viewport / N-panel (or any
+              Blender console error message).
+            </li>
+            <li>
+              A <strong>brief description</strong> of the steps you took right
+              before the issue occurred.
+            </li>
+            <li>Your <strong>Blender version</strong> (e.g., Blender 4.5).</li>
+            <li>
+              Your <strong>Addon Version</strong> (check for the installed addon
+              version inside blender preferences > addons).
+            </li>
+          </ul>
+          <p class="muted">
+            Our team reviews every report and will work to fix the issue
+            promptly.
+          </p>
+        </div>
+      </section>
+      <section id="license">
+        <h2>10. License &amp; Terms of Use</h2>
+        <div class="card">
+          <h3>1. Add-on Python Code (GPL-3.0-or-later)</h3>
+          <p>
+            The Python scripts (<code>.py</code>) included in
+            <strong>3D Eye Forge</strong> interact with Blender's API and are
+            licensed under the
+            <strong
+              >GNU General Public License v3.0 or later
+              (SPDX:GPL-3.0-or-later)</strong
+            >.
+          </p>
+
+          <h3>
+            2. Bundled 3D Assets, Shaders &amp; Textures (Proprietary Commercial
+            License)
+          </h3>
+          <p>
+            All non-code artistic assets bundled with
+            <strong>3D Eye Forge</strong>—including <code>eye_rig.blend</code>,
+            Geometry Nodes trees, procedural shader networks, the iris texture
+            library, presets, and this documentation—are the intellectual
+            property of <strong>Mahdi Hasan Mahdi / 3D Poly Forge</strong>.
+          </p>
+          <ul>
+            <li>
+              <strong>Permitted Use:</strong> You are granted a non-exclusive,
+              worldwide, royalty-free license to use these assets in unlimited
+              personal, educational, and commercial projects (including games,
+              animations, films, VR/AR, and client renders).
+            </li>
+            <li>
+              <strong>Restrictions:</strong> You may
+              <strong>not</strong> resell, sublicense, share, upload, or
+              redistribute the raw <code>.blend</code> files, Geometry Nodes
+              setups, shader node groups, or iris textures as standalone assets
+              or as part of another asset pack or add-on.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
